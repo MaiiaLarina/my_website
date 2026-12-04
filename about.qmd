@@ -1,5 +1,19 @@
 ---
 title: "my_website"
+lang: ru
+author: "Ларина Майя"
+data: today
+format: 
+  html:
+    toc: true
+    code-fold: show
+    code-summary: "Секрет"
+    embed-resources: true
+    df-print: paged
+execute: 
+  echo: true
+  warning: false
+  message: false
 ---
 
 ## Подготовка к работе
@@ -25,7 +39,7 @@ title: "my_website"
 В датасете представлены следующие данные:
 
 | Переменная | Значение |
-|----|----|
+|--------------------------------------|----------------------------------|
 | `tea_types` | тип чая |
 | `Russian_transliteration_of_the_Chinese_tea_name` | русская транслитерация китайского названия чая |
 | `Russian_translation_of_the_Chinese_tea_name` | русский перевод китайского названия чая |

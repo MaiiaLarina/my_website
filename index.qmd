@@ -18,8 +18,6 @@ execute:
 
 # Чай
 
-\>
-
 Я буду работать с датасетами, составленными на основе 3 китайских чайных магазинов *Daochai*, *Мойчай* и *Art of Tea*.
 
 Ссылки на магазины: \* [Art of Tea](https://artoftea.ru) \* [Daochai](https://daochai.ru) \* [Мойчай](https://moychay.ru)
