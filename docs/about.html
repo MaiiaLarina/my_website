@@ -138,8 +138,8 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="подготовка-к-работе" class="level2">
 <h2 class="anchored" data-anchor-id="подготовка-к-работе">Подготовка к работе</h2>
-<p><code>xav # install.packages("tidyverse")  # install.packages("readxl")  library(tidyverse) library(readxl)}</code></p>
-<p><code>xav  files &lt;- c(   "C:/DH/R/LB/mychay_descrip_project_r_camb_f.xlsx",   "C:/DH/R/LB/artoftea_final_project_r_camb_f.xlsx",   "C:/DH/R/LB/daochai_project_r_camb_f.xlsx")  all_data &lt;- map_df(files, read_excel)  all_data}</code></p>
+<p><code>{r} # install.packages("tidyverse")  # install.packages("readxl")  library(tidyverse) library(readxl)}</code></p>
+<p><code>{r}  files &lt;- c(   "C:/DH/R/LB/mychay_descrip_project_r_camb_f.xlsx",   "C:/DH/R/LB/artoftea_final_project_r_camb_f.xlsx",   "C:/DH/R/LB/daochai_project_r_camb_f.xlsx")  all_data &lt;- map_df(files, read_excel)  all_data}</code></p>
 <p>В исходной таблице <code>r nrow(all_data)</code> строк.</p>
 <div id="fig-penguins" class="quarto-layout-panel">
 <figure class="quarto-float quarto-float-fig figure">
@@ -149,7 +149,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="https://daochai.ru/images/detailed/653/IMGP3647.jpg" class="img-fluid figure-img"></p>
-<figcaption><strong>Дун Дин с Морозного пика</strong></figcaption>
+<figcaption>Дун Дин с Морозного пика</figcaption>
 </figure>
 </div>
 </div>
@@ -157,7 +157,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="https://artoftea.ru/image/cachewebp/e/bb/ebbb3fa7ac5aa37bc080db955be70e51.webp" class="img-fluid figure-img"></p>
-<figcaption><strong>Шу пуэр Гунтин Юй Инь</strong></figcaption>
+<figcaption>Шу пуэр Гунтин Юй Инь</figcaption>
 </figure>
 </div>
 </div>
@@ -165,7 +165,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="https://artoftea.ru/image/cachewebp/0/14/014f196c831bd19efbe65ceb80e35dd6.webp" class="img-fluid figure-img"></p>
-<figcaption><strong>Красный чай Дянь Хун Маофэн</strong></figcaption>
+<figcaption>Красный чай Дянь Хун Маофэн</figcaption>
 </figure>
 </div>
 </div>
@@ -176,15 +176,15 @@ Figure&nbsp;1
 </figcaption>
 </figure>
 </div>
-<p><code>xav tea_count &lt;- all_data |&gt;    filter(!is.na(tea_types)) |&gt;    mutate(tea_type = case_when(       str_detect(tea_types, "зелен") ~ "зелёный чай",       str_detect(tea_types, "бел") ~ "белый чай",       str_detect(tea_types, "желт") ~ "жёлтый чай",       str_detect(tea_types, "улун") ~ "улун",       str_detect(tea_types, "красн") ~ "красный чай",       str_detect(tea_types, "пуэр|хэй|черн") ~ "чёрный чай (хэй ча)", TRUE ~ NA_character_)) |&gt;    filter(!is.na(tea_type)) |&gt;    count(tea_type)  ggplot(tea_count, aes(x = tea_type, y = n, fill = tea_type)) +   geom_col() +   labs(     title = "Популярность видов китайского чая",     x = NULL,     y = "Количество",     fill = "Вид чая") +   theme_minimal() +   theme(axis.text.x = element_blank())}</code></p>
+<p><code>{r} tea_count &lt;- all_data |&gt;    filter(!is.na(tea_types)) |&gt;    mutate(tea_type = case_when(       str_detect(tea_types, "зелен") ~ "зелёный чай",       str_detect(tea_types, "бел") ~ "белый чай",       str_detect(tea_types, "желт") ~ "жёлтый чай",       str_detect(tea_types, "улун") ~ "улун",       str_detect(tea_types, "красн") ~ "красный чай",       str_detect(tea_types, "пуэр|хэй|черн") ~ "чёрный чай (хэй ча)", TRUE ~ NA_character_)) |&gt;    filter(!is.na(tea_type)) |&gt;    count(tea_type)  ggplot(tea_count, aes(x = tea_type, y = n, fill = tea_type)) +   geom_col() +   labs(     title = "Популярность видов китайского чая",     x = NULL,     y = "Количество",     fill = "Вид чая") +   theme_minimal() +   theme(axis.text.x = element_blank())}</code></p>
 </section>
 <section id="таблица-китайского-чая" class="level1">
 <h1>Таблица китайского чая</h1>
 <p>В датасете представлены следующие данные:</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 52%">
-<col style="width: 47%">
+<col style="width: 50%">
+<col style="width: 50%">
 </colgroup>
 <thead>
 <tr class="header">
