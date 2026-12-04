@@ -1,0 +1,37 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "my_website",
+    "section": "",
+    "text": "&gt;\nЯ буду работать с датасетами, составленными на основе 3 китайских чайных магазинов Daochai, Мойчай и Art of Tea.\nСсылки на магазины: * Art of Tea * Daochai * Мойчай\n\n\n\nОн вкусный.\nОн ароматный.\nУ него интересный вкус.\n\n\n\n\n\nКрасный чай.\nБелый чай.\nЧёрный чай (хэй ча).\nУлун.\nЗелёный чай.\nЖёлтый чай."
+  },
+  {
+    "objectID": "index.html#почему-люди-любят-китайский-чай",
+    "href": "index.html#почему-люди-любят-китайский-чай",
+    "title": "my_website",
+    "section": "",
+    "text": "Он вкусный.\nОн ароматный.\nУ него интересный вкус."
+  },
+  {
+    "objectID": "index.html#какой-бывает-китайский-чай",
+    "href": "index.html#какой-бывает-китайский-чай",
+    "title": "my_website",
+    "section": "",
+    "text": "Красный чай.\nБелый чай.\nЧёрный чай (хэй ча).\nУлун.\nЗелёный чай.\nЖёлтый чай."
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "my_website",
+    "section": "",
+    "text": "xav # install.packages(\"tidyverse\")  # install.packages(\"readxl\")  library(tidyverse) library(readxl)}\nxav  files &lt;- c(   \"C:/DH/R/LB/mychay_descrip_project_r_camb_f.xlsx\",   \"C:/DH/R/LB/artoftea_final_project_r_camb_f.xlsx\",   \"C:/DH/R/LB/daochai_project_r_camb_f.xlsx\")  all_data &lt;- map_df(files, read_excel)  all_data}\nВ исходной таблице r nrow(all_data) строк.\n\n\n\n\n\n\n\n\nДун Дин с Морозного пика\n\n\n\n\n\n\n\nШу пуэр Гунтин Юй Инь\n\n\n\n\n\n\n\nКрасный чай Дянь Хун Маофэн\n\n\n\n\n\n\nFigure 1\n\n\n\nxav tea_count &lt;- all_data |&gt;    filter(!is.na(tea_types)) |&gt;    mutate(tea_type = case_when(       str_detect(tea_types, \"зелен\") ~ \"зелёный чай\",       str_detect(tea_types, \"бел\") ~ \"белый чай\",       str_detect(tea_types, \"желт\") ~ \"жёлтый чай\",       str_detect(tea_types, \"улун\") ~ \"улун\",       str_detect(tea_types, \"красн\") ~ \"красный чай\",       str_detect(tea_types, \"пуэр|хэй|черн\") ~ \"чёрный чай (хэй ча)\", TRUE ~ NA_character_)) |&gt;    filter(!is.na(tea_type)) |&gt;    count(tea_type)  ggplot(tea_count, aes(x = tea_type, y = n, fill = tea_type)) +   geom_col() +   labs(     title = \"Популярность видов китайского чая\",     x = NULL,     y = \"Количество\",     fill = \"Вид чая\") +   theme_minimal() +   theme(axis.text.x = element_blank())}"
+  },
+  {
+    "objectID": "about.html#подготовка-к-работе",
+    "href": "about.html#подготовка-к-работе",
+    "title": "my_website",
+    "section": "",
+    "text": "xav # install.packages(\"tidyverse\")  # install.packages(\"readxl\")  library(tidyverse) library(readxl)}\nxav  files &lt;- c(   \"C:/DH/R/LB/mychay_descrip_project_r_camb_f.xlsx\",   \"C:/DH/R/LB/artoftea_final_project_r_camb_f.xlsx\",   \"C:/DH/R/LB/daochai_project_r_camb_f.xlsx\")  all_data &lt;- map_df(files, read_excel)  all_data}\nВ исходной таблице r nrow(all_data) строк.\n\n\n\n\n\n\n\n\nДун Дин с Морозного пика\n\n\n\n\n\n\n\nШу пуэр Гунтин Юй Инь\n\n\n\n\n\n\n\nКрасный чай Дянь Хун Маофэн\n\n\n\n\n\n\nFigure 1\n\n\n\nxav tea_count &lt;- all_data |&gt;    filter(!is.na(tea_types)) |&gt;    mutate(tea_type = case_when(       str_detect(tea_types, \"зелен\") ~ \"зелёный чай\",       str_detect(tea_types, \"бел\") ~ \"белый чай\",       str_detect(tea_types, \"желт\") ~ \"жёлтый чай\",       str_detect(tea_types, \"улун\") ~ \"улун\",       str_detect(tea_types, \"красн\") ~ \"красный чай\",       str_detect(tea_types, \"пуэр|хэй|черн\") ~ \"чёрный чай (хэй ча)\", TRUE ~ NA_character_)) |&gt;    filter(!is.na(tea_type)) |&gt;    count(tea_type)  ggplot(tea_count, aes(x = tea_type, y = n, fill = tea_type)) +   geom_col() +   labs(     title = \"Популярность видов китайского чая\",     x = NULL,     y = \"Количество\",     fill = \"Вид чая\") +   theme_minimal() +   theme(axis.text.x = element_blank())}"
+  }
+]

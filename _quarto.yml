@@ -1,6 +1,8 @@
 
 project:
   type: website
+  output-dir: docs
+
 
 website:
   title: "Чай"
@@ -10,3 +12,4 @@ website:
         text: Главная
       - href: about.qmd
         text: О проекте
+
