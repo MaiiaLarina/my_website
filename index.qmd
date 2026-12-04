@@ -1,0 +1,115 @@
+---
+title: "my_website"
+lang: ru
+author: "Ларина Майя"
+data: today
+format: 
+  html:
+    toc: true
+    code-fold: show
+    code-summary: "Секрет"
+    embed-resources: true
+    df-print: paged
+execute: 
+  echo: true
+  warning: false
+  message: false
+---
+
+# Чай
+
+\>
+
+Я буду работать с датасетами, составленными на основе 3 китайских чайных магазинов *Daochai*, *Мойчай* и *Art of Tea*.
+
+Ссылки на магазины: \* [Art of Tea](https://artoftea.ru) \* [Daochai](https://daochai.ru) \* [Мойчай](https://moychay.ru)
+
+## Почему люди любят китайский чай
+
+- Он вкусный.
+- Он ароматный.
+- У него интересный вкус.
+
+## Какой бывает китайский чай
+
+(1) Красный чай.
+(2) Белый чай.
+(3) Чёрный чай (хэй ча).
+(4) Улун.
+(5) Зелёный чай.
+(6) Жёлтый чай.
+
+ж
+
+## Подготовка к работе
+
+```{r}
+# install.packages("tidyverse") 
+# install.packages("readxl")
+
+library(tidyverse)
+library(readxl)
+
+```
+
+```{r}
+
+files <- c(
+  "C:/DH/R/LB/mychay_descrip_project_r_camb_f.xlsx",
+  "C:/DH/R/LB/artoftea_final_project_r_camb_f.xlsx",
+  "C:/DH/R/LB/daochai_project_r_camb_f.xlsx")
+
+all_data <- map_df(files, read_excel) 
+all_data
+
+```
+
+В исходной таблице `r nrow(all_data)` строк.
+
+::: {#fig-penguins layout-ncol="3"}
+![**Дун Дин с Морозного пика**](https://daochai.ru/images/detailed/653/IMGP3647.jpg)
+
+![**Шу пуэр Гунтин Юй Инь**](https://artoftea.ru/image/cachewebp/e/bb/ebbb3fa7ac5aa37bc080db955be70e51.webp)
+
+![**Красный чай Дянь Хун Маофэн**](https://artoftea.ru/image/cachewebp/0/14/014f196c831bd19efbe65ceb80e35dd6.webp)
+:::
+
+```{r}
+tea_count <- all_data |> 
+  filter(!is.na(tea_types)) |> 
+  mutate(tea_type = case_when(
+      str_detect(tea_types, "зелен") ~ "зелёный чай",
+      str_detect(tea_types, "бел") ~ "белый чай",
+      str_detect(tea_types, "желт") ~ "жёлтый чай",
+      str_detect(tea_types, "улун") ~ "улун",
+      str_detect(tea_types, "красн") ~ "красный чай",
+      str_detect(tea_types, "пуэр|хэй|черн") ~ "чёрный чай (хэй ча)", TRUE ~ NA_character_)) |> 
+  filter(!is.na(tea_type)) |> 
+  count(tea_type)
+
+ggplot(tea_count, aes(x = tea_type, y = n, fill = tea_type)) +
+  geom_col() +
+  labs(
+    title = "Популярность видов китайского чая",
+    x = NULL,
+    y = "Количество",
+    fill = "Вид чая") +
+  theme_minimal() +
+  theme(axis.text.x = element_blank()) 
+
+```
+
+# Таблица китайского чая
+
+В датасете представлены следующие данные:
+
+| Переменная | Значение |
+|----|----|
+| `tea_types` | тип чая |
+| `Russian_transliteration_of_the_Chinese_tea_name` | русская транслитерация китайского названия чая |
+| `Russian_translation_of_the_Chinese_tea_name` | русский перевод китайского названия чая |
+| `growing_area` | регион произрастания |
+| `link` | ссылка |
+| `body_mass_g` | масса тела, г |
+| `sex` | пол |
+| `year` | год наблюдения |
